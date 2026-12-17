@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#087b50">
+    <title>Masuk — Saku-in</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="icon" type="image/png" href="Saku-in%20Logo.png">
+  </head>
+  <body class="auth-body">
+    <main class="auth-layout">
+      <section class="auth-visual">
+        <div class="visual-noise">
+        </div>
+        <a class="auth-brand" href="index.html"><img src="Saku-in%20Logo.png" alt="" class="brand-logo"><span>Saku<span>-in</span></span></a>
+        <div class="visual-copy">
+          <span class="visual-kicker"><i></i> YOUR MONEY, YOUR DIRECTION</span>
+          <h1>
+            Setiap tujuan<br>punya
+            <em>
+              jalan.
+            </em>
+          </h1>
+          <p>
+            Kelola uang dengan lebih sadar. Bangun kebiasaan kecil, lalu lihat tujuan besarmu semakin dekat.
+          </p>
+        </div>
+        <div class="visual-orbit orbit-one">
+        </div>
+        <div class="visual-orbit orbit-two">
+        </div>
+        <div class="visual-card">
+          <div class="visual-card-top">
+            <span>FINANCIAL WELLNESS</span><span>● LIVE</span>
+          </div>
+          <div class="visual-balance-label">
+            Your next milestone
+          </div>
+          <div class="visual-balance">
+            Rp
+            <strong>
+              12.500.000
+            </strong>
+          </div>
+          <div class="visual-progress">
+            <span></span>
+          </div>
+          <div class="visual-progress-foot">
+            <span>Progress tabungan</span>
+            <strong>
+              68%
+            </strong>
+          </div>
+          <div class="visual-bars">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+        <div class="floating-chip chip-one">
+          <b><i class="fa-solid fa-fire"></i></b><span>
+          <small>
+            Saving streak
+          </small>
+          <strong>
+            12 hari
+          </strong>
+          </span>
+        </div>
+        <div class="floating-chip chip-two">
+          <b>✦</b><span>
+          <small>
+            Keep going
+          </small>
+          <strong>
+            One step closer
+          </strong>
+          </span>
+        </div>
+        <div class="visual-footer">
+          <span>Lebih terarah. Lebih tenang.</span><span>SAKU-IN © 2026</span>
+        </div>
+      </section>
+      <section class="auth-panel">
+        <div class="auth-panel-top">
+          <span class="auth-mobile-brand">Saku<span>-in</span></span>
+          <div class="auth-panel-tools">
+            <button type="button" class="auth-theme" data-open-font-settings aria-label="Pengaturan ukuran teks" title="Pengaturan ukuran teks"><i class="fa-solid fa-gear" aria-hidden="true"></i></button>
+            <button type="button" class="auth-theme" id="authTheme" aria-label="Ganti tema">◐</button>
+          </div>
+        </div>
+        <div class="auth-form-wrap">
+          <div class="auth-heading">
+            <span class="auth-eyebrow" id="authEyebrow">WELCOME BACK</span>
+            <h2 id="authTitle">
+              Senang melihatmu lagi.
+            </h2>
+            <p id="authSubtitle">
+              Masuk untuk melanjutkan perjalanan finansialmu.
+            </p>
+          </div>
+          <div class="auth-tabs">
+            <button type="button" class="auth-tab active" id="loginTab">
+              Masuk
+            </button>
+            <button type="button" class="auth-tab" id="registerTab">
+              Buat akun
+            </button>
+          </div>
+          <form id="loginForm" class="auth-form">
+            <label>
+              Email atau Username<input name="identity" type="text" placeholder="Masukkan email atau username" autocomplete="username" required>
+            </label>
+            <label>
+              Password<span class="password-wrap"><input name="password" type="password" placeholder="Masukkan password" autocomplete="current-password" required>
+              <button type="button" class="show-password" aria-label="Tampilkan password">
+                <i class="fa-solid fa-eye" aria-hidden="true"></i>
+              </button>
+              </span>
+            </label>
+            <button class="auth-submit" type="submit">
+              Masuk ke Saku-in <span>→</span>
+            </button>
+          </form>
+          <div class="demo-account-note" id="demoAccountNote">
+            <div class="demo-account-heading">
+              Akun demo untuk guru
+            </div>
+            <div class="demo-account-row">
+              <span>Email</span>
+              <strong>
+                demo@sakuin.id
+              </strong>
+            </div>
+            <div class="demo-account-row">
+              <span>Password</span>
+              <strong>
+                Sakuin123!
+              </strong>
+            </div>
+            <p>
+              Kamu juga bisa memilih <b>Buat akun</b> untuk mencoba mendaftar menggunakan akunmu sendiri.
+            </p>
+          </div>
+          <form id="registerForm" class="auth-form hidden">
+            <label>
+              Nama lengkap<input name="displayName" type="text" placeholder="Nama yang ingin ditampilkan" maxlength="40" required>
+            </label>
+            <label>
+              Email<input name="email" type="email" placeholder="nama@email.com" autocomplete="email" required>
+            </label>
+            <label>
+              Username<input name="username" type="text" placeholder="Contoh: aditya_01" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" required>
+              <small>
+                3–20 karakter, gunakan huruf, angka, atau garis bawah.
+              </small>
+            </label>
+            <label>
+              Password<span class="password-wrap"><input name="password" type="password" placeholder="Minimal 8 karakter" minlength="8" required>
+              <button type="button" class="show-password" aria-label="Tampilkan password">
+                <i class="fa-solid fa-eye" aria-hidden="true"></i>
+              </button>
+              </span>
+            </label>
+            <label>
+              Konfirmasi password<input name="confirmPassword" type="password" placeholder="Ulangi password" minlength="8" required>
+            </label>
+            <button class="auth-submit" type="submit">
+              Buat akun Saku-in <span>→</span>
+            </button>
+          </form>
+          <p class="auth-message" id="authMessage" role="status" aria-live="polite">
+          </p>
+          <p class="auth-switch" id="authSwitch">
+            Belum punya akun?
+            <button type="button" id="switchToRegister">
+              Daftar sekarang
+            </button>
+          </p>
+          <p class="auth-security">
+            <i class="fa-solid fa-globe"></i> Data akun disimpan secara lokal di browser ini.
+          </p>
+        </div>
+        <div class="auth-panel-footer">
+          Dengan melanjutkan, kamu mulai mengelola uang dengan lebih sadar.
+        </div>
+      </section>
+    </main>
+    <div class="modal-backdrop hidden font-settings-backdrop" id="fontSettingsBackdrop">
+      <section class="modal font-settings-modal" role="dialog" aria-modal="true" aria-labelledby="fontSettingsTitle">
+        <div class="modal-head"><div><div class="auth-eyebrow">PREFERENSI TAMPILAN</div><h2 id="fontSettingsTitle">Pengaturan</h2></div><button class="close-button" type="button" data-close-font-settings aria-label="Tutup">×</button></div>
+        <div class="settings-theme-row"><div><strong>Ukuran teks</strong><small>Masukkan ukuran dalam persen (50–200%).</small></div><div class="font-size-setting-controls"><label class="font-size-controls" aria-label="Ukuran teks"><input type="number" data-font-size-input min="50" max="200" step="1" value="100" inputmode="numeric" aria-label="Masukkan persentase ukuran teks"><span>%</span></label><button type="button" class="font-size-reset" data-font-size-reset aria-label="Reset ukuran teks ke 100%" title="Reset ke 100%"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button></div></div>
+        <div class="modal-actions"><button type="button" class="auth-submit" data-close-font-settings>Selesai</button></div>
+      </section>
+    </div>
+    <script src="js/accessibility.js"></script>
+    <script src="js/auth.js"></script>
+  </body>
+</html>

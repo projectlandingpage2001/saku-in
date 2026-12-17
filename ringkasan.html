@@ -1,0 +1,159 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#138a5b">
+  <title>Saku-in │ Kelola Keuanganmu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="icon" type="image/png" href="Saku-in%20Logo.png">
+</head>
+<body data-page="overview">
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html" aria-label="Kembali ke halaman utama">
+        <img src="Saku-in%20Logo.png" alt="" class="brand-logo">
+        <span>Saku<span class="brand-accent">-in</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <button class="nav-link active" data-page="overview"><span class="nav-icon"><i class="fa-solid fa-home"></i></span> Ringkasan</button>
+        <button class="nav-link" data-page="transactions"><span class="nav-icon"><i class="fa-solid fa-exchange-alt"></i></span> Transaksi</button>
+        <button class="nav-link" data-page="wallets"><span class="nav-icon"><i class="fa-solid fa-wallet"></i></span> Dompet</button>
+        <button class="nav-link" data-page="budgets"><span class="nav-icon"><i class="fa-solid fa-chart-pie"></i></span> Budget</button>
+        <button class="nav-link" data-page="savings"><span class="nav-icon"><i class="fa-solid fa-piggy-bank"></i></span> Tabungan</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon"><i class="fa-solid fa-star"></i></div>
+          <strong>Atur uang, atur tujuan.</strong>
+          <p>Langkah kecil hari ini, masa depan lebih siap.</p>
+        </div>
+        <button class="nav-link" id="themeToggle"><span class="nav-icon" id="themeIcon"><i class="fa-solid fa-moon"></i></span> <span id="themeLabel">Mode gelap</span></button>
+        <button class="nav-link logout-link" id="logoutBtn"><span class="nav-icon"><i class="fa-solid fa-right-from-bracket"></i></span> Keluar</button>
+        <div class="profile-mini">
+          <div class="avatar" id="sidebarAvatar">A</div>
+          <div><strong id="sidebarUser">Aditya</strong><small>Personal account</small></div>
+          <button class="profile-dots" id="profileMenuBtn" aria-label="Buka menu akun" aria-expanded="false"><i class="fa-solid fa-ellipsis"></i></button>
+        </div>
+        <div class="account-menu hidden" id="sidebarAccountMenu" role="menu">
+          <button type="button" data-account-action="settings"><i class="fa-solid fa-gear"></i> Pengaturan akun</button>
+          <button type="button" data-account-action="theme"><i class="fa-solid fa-paint-brush"></i> Ganti tema</button>
+          <button type="button" data-account-action="logout"><i class="fa-solid fa-right-from-bracket"></i> Keluar</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Buka menu"><i class="fa-solid fa-bars"></i></button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbPage">Ringkasan</strong></div>
+        <div class="top-actions">
+          <div class="today-pill"><span class="live-dot"></span><span id="todayLabel"></span></div>
+          <button class="icon-button" id="topThemeToggle" aria-label="Ganti tema"><i class="fa-solid fa-paint-brush"></i></button>
+          <div class="top-profile-wrap">
+            <button class="avatar top-avatar" id="topAvatar" aria-label="Buka profil akun" aria-expanded="false">A</button>
+            <div class="account-menu account-menu-right hidden" id="topAccountMenu" role="menu">
+              <div class="account-menu-user"><strong id="menuUserName">Aditya</strong><small>Personal account</small></div>
+              <button type="button" data-account-action="settings"><i class="fa-solid fa-gear"></i> Pengaturan akun</button>
+              <button type="button" data-account-action="theme"><i class="fa-solid fa-paint-brush"></i> Ganti tema</button>
+              <button type="button" data-account-action="logout"><i class="fa-solid fa-right-from-bracket"></i> Keluar</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="page-content" id="overviewPage">
+        <div class="welcome-row">
+          <div><div class="eyebrow">FINANCIAL OVERVIEW</div><h1>Selamat datang, <span id="welcomeName">Aditya</span>! <span class="wave"><i class="fa-solid fa-hand"></i></span></h1><p class="muted">Ini gambaran kondisi keuanganmu hari ini.</p></div>
+          <button class="primary-button" id="quickAddBtn"><span><i class="fa-solid fa-plus"></i></span> Tambah transaksi</button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card balance-card">
+            <div class="stat-top"><span>Total saldo</span><span class="stat-icon green-icon"><i class="fa-solid fa-calculator"></i></span></div>
+            <div class="balance-value-row"><div class="stat-value" id="totalBalance">Rp0</div><button class="balance-visibility-toggle" type="button" data-toggle-balances aria-label="Sembunyikan saldo" title="Sembunyikan saldo"><i class="fa-solid fa-eye" aria-hidden="true"></i></button></div>
+            <div class="stat-foot"><span class="trend positive"><i class="fa-solid fa-calculator"></i></span> <span>Gabungan seluruh dompet</span></div>
+            <div class="balance-decoration"></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Pemasukan bulan ini</span><span class="stat-icon income-icon"><i class="fa-solid fa-arrow-trend-up"></i></span></div>
+            <div class="stat-value" id="monthIncome">Rp0</div>
+            <div class="stat-foot"><span class="trend positive"><i class="fa-solid fa-arrow-trend-up"></i></span> <span>Uang yang masuk</span></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Pengeluaran bulan ini</span><span class="stat-icon expense-icon"><i class="fa-solid fa-arrow-trend-down"></i></span></div>
+            <div class="stat-value" id="monthExpense">Rp0</div>
+            <div class="stat-foot"><span class="trend neutral"><i class="fa-solid fa-arrow-trend-down"></i></span> <span>Uang yang digunakan</span></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Sisa budget</span><span class="stat-icon budget-icon"><i class="fa-solid fa-chart-pie"></i></span></div>
+            <div class="stat-value" id="remainingBudget">Rp0</div>
+            <div class="stat-foot"><span class="trend positive"><i class="fa-solid fa-check"></i></span> <span>Dari budget bulanan</span></div>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel cashflow-panel">
+            <div class="panel-heading"><div><h2>Arus kas</h2><p class="muted">Pergerakan uang masuk dan keluar</p></div><select id="chartPeriod" class="small-select" aria-label="Periode arus kas"><option value="today">Hari ini</option><option value="week">7 hari terakhir</option><option value="month" selected>1 bulan terakhir</option><option value="sixmonths">6 bulan terakhir</option></select></div>
+            <div class="chart-wrap"><canvas id="cashflowChart" aria-label="Grafik arus kas"></canvas></div>
+          </article>
+          <article class="panel spending-panel">
+            <div class="panel-heading spending-heading"><div><h2>Ringkasan transaksi</h2><p class="muted">Berdasarkan kategori bulan ini</p></div></div>
+            <div class="donut-wrap"><canvas id="categoryChart" aria-label="Grafik seluruh transaksi"></canvas><div class="donut-center"><strong id="donutTotal">Rp0</strong><small id="donutCaption">Total transaksi</small></div></div>
+            <div class="spending-carousel" role="group" aria-label="Pilih ringkasan transaksi">
+              <button class="carousel-arrow" type="button" data-chart-step="-1" aria-label="Ringkasan sebelumnya" disabled><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+              <div class="carousel-dots" aria-label="Pilihan ringkasan">
+                <button class="carousel-dot active" type="button" data-chart-mode="all" aria-label="Seluruh transaksi" aria-current="true"></button>
+                <button class="carousel-dot" type="button" data-chart-mode="income" aria-label="Pemasukan"></button>
+                <button class="carousel-dot" type="button" data-chart-mode="expense" aria-label="Pengeluaran"></button>
+              </div>
+              <button class="carousel-arrow" type="button" data-chart-step="1" aria-label="Ringkasan berikutnya"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+            </div>
+            <div class="legend-list" id="categoryLegend"></div>
+          </article>
+        </div>
+
+        <div class="bottom-grid">
+          <article class="panel recent-panel">
+            <div class="panel-heading"><div><h2>Transaksi terbaru</h2><p class="muted">Aktivitas keuangan terakhirmu</p></div><button class="text-button" data-goto="transactions">Lihat semua <i class="fa-solid fa-arrow-right"></i></button></div>
+            <div class="table-wrap"><table><thead><tr><th>Transaksi</th><th>Kategori</th><th>Tanggal</th><th class="align-right">Jumlah</th><th aria-label="Aksi"></th></tr></thead><tbody id="recentTransactions"></tbody></table></div>
+          </article>
+          <article class="panel budget-summary">
+            <div class="panel-heading"><div><h2>Budget berjalan</h2><p class="muted">Pantau batas pengeluaranmu</p></div><button class="text-button" data-goto="budgets">Kelola <i class="fa-solid fa-arrow-right"></i></button></div>
+            <div id="budgetPreview" class="budget-preview"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><div class="eyebrow">SAKU-IN WORKSPACE</div><h2 id="modalTitle">Tambah transaksi</h2></div><button class="close-button" id="closeModal" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button></div>
+      <form id="modalForm"><div id="modalFields" class="form-grid"></div><div class="modal-actions"><button type="button" class="outline-button" id="cancelModal">Batal</button><button type="submit" class="primary-button" id="modalSubmit">Simpan</button></div></form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop hidden" id="settingsBackdrop">
+    <section class="modal settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-head"><div><div class="eyebrow">PREFERENSI PERSONAL</div><h2 id="settingsTitle">Pengaturan akun</h2></div><button class="close-button" id="closeSettings" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button></div>
+      <form id="settingsForm">
+        <div class="profile-photo-settings"><div class="avatar settings-avatar" id="settingsAvatarPreview">A</div><div class="profile-photo-actions"><strong>Foto profil</strong><small>Unggah gambar JPG, PNG, atau WebP (maks. 10 MB).</small><label class="outline-button profile-photo-upload" for="settingsAvatarInput">Pilih foto</label><input class="hidden" id="settingsAvatarInput" type="file" accept="image/*"><label class="remove-profile-photo"><input id="removeProfilePhoto" type="checkbox"> Hapus foto profil</label></div></div>
+        <div class="field"><label for="settingsName">Nama tampilan</label><input id="settingsName" name="user" maxlength="40" required></div>
+        <div class="settings-theme-row"><div><strong>Tampilan</strong><small>Atur tema Saku-in</small></div><button type="button" class="outline-button" id="settingsThemeToggle">Ganti tema</button></div>
+        <div class="settings-theme-row"><div><strong>Ukuran teks</strong><small>Masukkan ukuran dalam persen (50–200%).</small></div><div class="font-size-setting-controls"><label class="font-size-controls" aria-label="Ukuran teks"><input type="number" data-font-size-input min="50" max="200" step="1" value="100" inputmode="numeric" aria-label="Masukkan persentase ukuran teks"><span>%</span></label><button type="button" class="font-size-reset" data-font-size-reset aria-label="Reset ukuran teks ke 100%" title="Reset ke 100%"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button></div></div>
+        <div class="modal-actions"><button type="button" class="outline-button" id="cancelSettings">Batal</button><button type="submit" class="primary-button">Simpan pengaturan</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/accessibility.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
